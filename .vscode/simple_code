@@ -1,0 +1,33 @@
+class User {
+    private String name;
+    private int age;
+
+    // setters with validation
+    public void setName(String name) {
+        if(name == null || name.isEmpty()) {
+            throw new IllegalArgumentException("Invalid name");
+        }
+        this.name = name;
+    }
+
+    public void setAge(int age) {
+        if(age <= 0) {
+            throw new IllegalArgumentException("Invalid age");
+        }
+        this.age = age;
+    }
+
+    // getters
+    public String getName() { return name; }
+    public int getAge() { return age; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        User u = new User();
+        u.setName("Ravi");
+        u.setAge(21);
+
+        System.out.println(u.getName() + " - " + u.getAge());
+    }
+}
